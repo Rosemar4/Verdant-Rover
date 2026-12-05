@@ -1,0 +1,821 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="verdant_rover">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="20.0" />
+      <inertia ixx="0.4" ixy="0" ixz="0" iyy="0.8" iyz="0" izz="1.0" />
+    </inertial>
+    <collision name="collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.8 0.6 0.2" />
+      </geometry>
+    </collision>
+    <visual name="lower_chassis">
+      <origin xyz="0 0 -0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.78 0.57 0.12" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="armoured_shell">
+      <origin xyz="0 0 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.75 0.56 0.105" />
+      </geometry>
+      <material name="green">
+        <color rgba="0.16 0.38 0.13 1" />
+      </material>
+    </visual>
+    <visual name="upper_deck">
+      <origin xyz="-0.025 0 0.1025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.68 0.48 0.025" />
+      </geometry>
+      <material name="dark_green">
+        <color rgba="0.085 0.19 0.075 1" />
+      </material>
+    </visual>
+    <visual name="electronics_cover">
+      <origin xyz="-0.105 0 0.145" rpy="0 0 0" />
+      <geometry>
+        <box size="0.39 0.32 0.07" />
+      </geometry>
+      <material name="green">
+        <color rgba="0.16 0.38 0.13 1" />
+      </material>
+    </visual>
+    <visual name="electronics_lid">
+      <origin xyz="-0.105 0 0.186" rpy="0 0 0" />
+      <geometry>
+        <box size="0.4 0.33 0.012" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="front_bumper">
+      <origin xyz="0.3775 0 -0.0175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.045 0.58 0.105" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="front_left_lamp">
+      <origin xyz="0.396 0.205 0.047" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.087 0.037" />
+      </geometry>
+      <material name="white">
+        <color rgba="0.87 0.92 0.94 1" />
+      </material>
+    </visual>
+    <visual name="front_right_lamp">
+      <origin xyz="0.396 -0.205 0.047" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.087 0.037" />
+      </geometry>
+      <material name="white">
+        <color rgba="0.87 0.92 0.94 1" />
+      </material>
+    </visual>
+    <visual name="rear_bumper">
+      <origin xyz="-0.3775 0 -0.0175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.045 0.58 0.105" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="rear_left_lamp">
+      <origin xyz="-0.396 0.205 0.047" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.087 0.037" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.79 0.055 0.035 1" />
+      </material>
+    </visual>
+    <visual name="rear_right_lamp">
+      <origin xyz="-0.396 -0.205 0.047" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.087 0.037" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.79 0.055 0.035 1" />
+      </material>
+    </visual>
+    <visual name="left_rail">
+      <origin xyz="0 0.277 0.075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.54 0.025 0.055" />
+      </geometry>
+      <material name="dark_green">
+        <color rgba="0.085 0.19 0.075 1" />
+      </material>
+    </visual>
+    <visual name="left_stripe">
+      <origin xyz="0 0.291 0.078" rpy="0 0 0" />
+      <geometry>
+        <box size="0.36 0.008 0.022" />
+      </geometry>
+      <material name="amber">
+        <color rgba="0.95 0.58 0.07 1" />
+      </material>
+    </visual>
+    <visual name="left_vent_0">
+      <origin xyz="-0.215 0.284 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.008 0.033" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="left_vent_1">
+      <origin xyz="-0.172 0.284 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.008 0.033" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="left_vent_2">
+      <origin xyz="-0.129 0.284 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.008 0.033" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="right_rail">
+      <origin xyz="0 -0.277 0.075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.54 0.025 0.055" />
+      </geometry>
+      <material name="dark_green">
+        <color rgba="0.085 0.19 0.075 1" />
+      </material>
+    </visual>
+    <visual name="right_stripe">
+      <origin xyz="0 -0.291 0.078" rpy="0 0 0" />
+      <geometry>
+        <box size="0.36 0.008 0.022" />
+      </geometry>
+      <material name="amber">
+        <color rgba="0.95 0.58 0.07 1" />
+      </material>
+    </visual>
+    <visual name="right_vent_0">
+      <origin xyz="-0.215 -0.284 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.008 0.033" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="right_vent_1">
+      <origin xyz="-0.172 -0.284 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.008 0.033" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="right_vent_2">
+      <origin xyz="-0.129 -0.284 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.008 0.033" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="mast_column">
+      <origin xyz="0.3 0 0.1575" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.024" length="0.115" />
+      </geometry>
+      <material name="steel">
+        <color rgba="0.48 0.52 0.54 1" />
+      </material>
+    </visual>
+    <visual name="mast_flange">
+      <origin xyz="0.3 0 0.108" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.059" length="0.016" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="camera_housing">
+      <origin xyz="0.335 0 0.1775" rpy="0 0 0" />
+      <geometry>
+        <box size="0.075 0.115 0.055" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="camera_lens">
+      <origin xyz="0.376 0 0.1775" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.021" length="0.013" />
+      </geometry>
+      <material name="glass">
+        <color rgba="0.12 0.25 0.31 1" />
+      </material>
+    </visual>
+    <visual name="estop_base">
+      <origin xyz="-0.25 0.11 0.199" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.012" />
+      </geometry>
+      <material name="amber">
+        <color rgba="0.95 0.58 0.07 1" />
+      </material>
+    </visual>
+    <visual name="estop_button">
+      <origin xyz="-0.25 0.11 0.214" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.017" length="0.018" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.79 0.055 0.035 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="front_left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.0" />
+      <inertia ixx="0.015" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.023" />
+    </inertial>
+    <collision name="collision">
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.1" />
+      </geometry>
+    </collision>
+    <visual name="tyre">
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.1" />
+      </geometry>
+      <material name="rubber">
+        <color rgba="0.08 0.085 0.08 1" />
+      </material>
+    </visual>
+    <visual name="outer_rim">
+      <origin xyz="0 0.046 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.084" length="0.008" />
+      </geometry>
+      <material name="steel">
+        <color rgba="0.48 0.52 0.54 1" />
+      </material>
+    </visual>
+    <visual name="hub">
+      <origin xyz="0 0.048 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.012" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="tread_0">
+      <origin xyz="0 0 0.138" rpy="0 0 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_1">
+      <origin xyz="0.09758074 0 0.09758074" rpy="0 0.7853982 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_2">
+      <origin xyz="0.138 0 8.450063e-18" rpy="0 1.570796 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_3">
+      <origin xyz="0.09758074 0 -0.09758074" rpy="0 2.356194 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_4">
+      <origin xyz="1.690013e-17 0 -0.138" rpy="0 3.141593 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_5">
+      <origin xyz="-0.09758074 0 -0.09758074" rpy="0 3.926991 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_6">
+      <origin xyz="-0.138 0 -2.535019e-17" rpy="0 4.712389 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_7">
+      <origin xyz="-0.09758074 0 0.09758074" rpy="0 5.497787 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_left_wheel" />
+    <origin xyz="0.3 0.3 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="front_right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.0" />
+      <inertia ixx="0.015" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.023" />
+    </inertial>
+    <collision name="collision">
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.1" />
+      </geometry>
+    </collision>
+    <visual name="tyre">
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.1" />
+      </geometry>
+      <material name="rubber">
+        <color rgba="0.08 0.085 0.08 1" />
+      </material>
+    </visual>
+    <visual name="outer_rim">
+      <origin xyz="0 -0.046 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.084" length="0.008" />
+      </geometry>
+      <material name="steel">
+        <color rgba="0.48 0.52 0.54 1" />
+      </material>
+    </visual>
+    <visual name="hub">
+      <origin xyz="0 -0.048 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.012" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="tread_0">
+      <origin xyz="0 0 0.138" rpy="0 0 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_1">
+      <origin xyz="0.09758074 0 0.09758074" rpy="0 0.7853982 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_2">
+      <origin xyz="0.138 0 8.450063e-18" rpy="0 1.570796 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_3">
+      <origin xyz="0.09758074 0 -0.09758074" rpy="0 2.356194 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_4">
+      <origin xyz="1.690013e-17 0 -0.138" rpy="0 3.141593 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_5">
+      <origin xyz="-0.09758074 0 -0.09758074" rpy="0 3.926991 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_6">
+      <origin xyz="-0.138 0 -2.535019e-17" rpy="0 4.712389 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_7">
+      <origin xyz="-0.09758074 0 0.09758074" rpy="0 5.497787 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_right_wheel" />
+    <origin xyz="0.3 -0.3 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="rear_left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.0" />
+      <inertia ixx="0.015" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.023" />
+    </inertial>
+    <collision name="collision">
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.1" />
+      </geometry>
+    </collision>
+    <visual name="tyre">
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.1" />
+      </geometry>
+      <material name="rubber">
+        <color rgba="0.08 0.085 0.08 1" />
+      </material>
+    </visual>
+    <visual name="outer_rim">
+      <origin xyz="0 0.046 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.084" length="0.008" />
+      </geometry>
+      <material name="steel">
+        <color rgba="0.48 0.52 0.54 1" />
+      </material>
+    </visual>
+    <visual name="hub">
+      <origin xyz="0 0.048 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.012" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="tread_0">
+      <origin xyz="0 0 0.138" rpy="0 0 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_1">
+      <origin xyz="0.09758074 0 0.09758074" rpy="0 0.7853982 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_2">
+      <origin xyz="0.138 0 8.450063e-18" rpy="0 1.570796 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_3">
+      <origin xyz="0.09758074 0 -0.09758074" rpy="0 2.356194 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_4">
+      <origin xyz="1.690013e-17 0 -0.138" rpy="0 3.141593 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_5">
+      <origin xyz="-0.09758074 0 -0.09758074" rpy="0 3.926991 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_6">
+      <origin xyz="-0.138 0 -2.535019e-17" rpy="0 4.712389 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_7">
+      <origin xyz="-0.09758074 0 0.09758074" rpy="0 5.497787 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_left_wheel" />
+    <origin xyz="-0.3 0.3 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="rear_right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.0" />
+      <inertia ixx="0.015" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.023" />
+    </inertial>
+    <collision name="collision">
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.1" />
+      </geometry>
+    </collision>
+    <visual name="tyre">
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.1" />
+      </geometry>
+      <material name="rubber">
+        <color rgba="0.08 0.085 0.08 1" />
+      </material>
+    </visual>
+    <visual name="outer_rim">
+      <origin xyz="0 -0.046 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.084" length="0.008" />
+      </geometry>
+      <material name="steel">
+        <color rgba="0.48 0.52 0.54 1" />
+      </material>
+    </visual>
+    <visual name="hub">
+      <origin xyz="0 -0.048 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.012" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="tread_0">
+      <origin xyz="0 0 0.138" rpy="0 0 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_1">
+      <origin xyz="0.09758074 0 0.09758074" rpy="0 0.7853982 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_2">
+      <origin xyz="0.138 0 8.450063e-18" rpy="0 1.570796 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_3">
+      <origin xyz="0.09758074 0 -0.09758074" rpy="0 2.356194 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_4">
+      <origin xyz="1.690013e-17 0 -0.138" rpy="0 3.141593 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_5">
+      <origin xyz="-0.09758074 0 -0.09758074" rpy="0 3.926991 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_6">
+      <origin xyz="-0.138 0 -2.535019e-17" rpy="0 4.712389 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tread_7">
+      <origin xyz="-0.09758074 0 0.09758074" rpy="0 5.497787 0" />
+      <geometry>
+        <box size="0.044 0.1 0.018" />
+      </geometry>
+      <material name="tread">
+        <color rgba="0.11 0.12 0.11 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_right_wheel" />
+    <origin xyz="-0.3 -0.3 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.5" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <collision name="collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.08" />
+      </geometry>
+    </collision>
+    <visual name="lidar_body">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.08" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.045 0.055 0.055 1" />
+      </material>
+    </visual>
+    <visual name="scan_band">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0505" length="0.028" />
+      </geometry>
+      <material name="glass">
+        <color rgba="0.12 0.25 0.31 1" />
+      </material>
+    </visual>
+    <visual name="lidar_top">
+      <origin xyz="0 0 0.038" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.051" length="0.009" />
+      </geometry>
+      <material name="silver">
+        <color rgba="0.67 0.70 0.69 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_link" />
+    <origin xyz="0.3 0 0.27" rpy="0 0 0" />
+  </joint>
+  <gazebo reference="lidar_link">
+    <sensor name="lidar_sensor" type="gpu_lidar">
+      <topic>scan</topic>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.2</min>
+          <max>10.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <gazebo>
+    <plugin filename="libignition-gazebo-diff-drive-system.so" name="ignition::gazebo::systems::DiffDrive">
+      <left_joint>front_left_wheel_joint</left_joint>
+      <left_joint>rear_left_wheel_joint</left_joint>
+      <right_joint>front_right_wheel_joint</right_joint>
+      <right_joint>rear_right_wheel_joint</right_joint>
+      <wheel_separation>0.6</wheel_separation>
+      <wheel_radius>0.15</wheel_radius>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+    </plugin>
+  </gazebo>
+</robot>

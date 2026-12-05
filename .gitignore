@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+build/
+install/
+log/
+*.bag
+*.db3
+*.mp4
+.env
