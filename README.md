@@ -1,6 +1,8 @@
 # Verdant Rover
 
-Gesture-based teleoperation of an agricultural mobile robot with LiDAR-based motion protection in ROS 2 and Gazebo Fortress.
+Gesture-based teleoperation of an agricultural mobile robot with LiDAR-based motion protection in ROS 2 and Gazebo Ignition.
+
+<img width="1920" height="1080" alt="Screenshot (675)" src="https://github.com/user-attachments/assets/f55870bf-5a3d-4677-8d76-f87d8dc2874a" />
 
 Verdant Rover is a four-wheel differential-drive simulation platform operating in **Verdant Grove**, a custom agricultural testing environment. A Windows webcam captures hand gestures, which are classified using MediaPipe hand landmarks and OpenCV. Commands are transmitted over UDP to a ROS 2 controller in WSL2 Ubuntu. The controller checks LiDAR clearance before publishing velocity commands.
 
