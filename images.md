@@ -2,4 +2,4 @@
 
 Images of the gesture controlled robot
 
-<img width="1920" height="1080" alt="Screenshot (669)" src="https://github.com/user-attachments/assets/d538893d-abd2-4842-8498-3637a92e0564" />
+ 
